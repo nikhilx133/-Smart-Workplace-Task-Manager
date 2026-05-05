@@ -26,11 +26,37 @@ const logout = () => {
   localStorage.removeItem('token');
 };
 
+// Forgot password
+const forgotPassword = async (email) => {
+  const response = await axios.post(`${API_URL}/forgot-password`, { email });
+  return response.data;
+};
+
+// Reset password
+const resetPassword = async (token, password) => {
+  const response = await axios.post(`${API_URL}/reset-password/${token}`, { password });
+  return response.data;
+};
+
+// Google OAuth
+const googleOAuth = () => {
+  window.location.href = `${API_URL}/google`;
+};
+
+// GitHub OAuth
+const githubOAuth = () => {
+  window.location.href = `${API_URL}/github`;
+};
+
 const authService = {
   register,
   login,
   getProfile,
   logout,
+  forgotPassword,
+  resetPassword,
+  googleOAuth,
+  githubOAuth,
 };
 
 export default authService;

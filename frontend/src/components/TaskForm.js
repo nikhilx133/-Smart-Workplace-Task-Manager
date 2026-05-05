@@ -35,8 +35,8 @@ const TaskForm = ({ task, onSubmit, onCancel }) => {
   };
 
   return (
-    <div className="modal-backdrop">
-      <div className="modal-content show">
+    <div className="fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full z-50">
+      <div className="relative top-20 mx-auto p-5 border w-96 shadow-lg rounded-md bg-white">
         <div className="mt-3">
           <h3 className="text-lg font-medium text-gray-900 text-center">
             {task ? 'Edit Task' : 'Create New Task'}
@@ -54,8 +54,7 @@ const TaskForm = ({ task, onSubmit, onCancel }) => {
                 value={formData.title}
                 onChange={onChange}
                 required
-                className="input-field mt-1"
-                placeholder="Enter task title"
+                className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
               />
             </div>
 
@@ -70,8 +69,7 @@ const TaskForm = ({ task, onSubmit, onCancel }) => {
                 onChange={onChange}
                 required
                 rows={3}
-                className="input-field mt-1 resize-none"
-                placeholder="Enter task description"
+                className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
               />
             </div>
 
@@ -84,7 +82,7 @@ const TaskForm = ({ task, onSubmit, onCancel }) => {
                 name="category"
                 value={formData.category}
                 onChange={onChange}
-                className="input-field mt-1"
+                className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
               >
                 <option value="Work">Work</option>
                 <option value="Personal">Personal</option>
@@ -107,8 +105,7 @@ const TaskForm = ({ task, onSubmit, onCancel }) => {
                 min="1"
                 max="10"
                 required
-                className="input-field mt-1"
-                placeholder="1-10"
+                className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
               />
             </div>
 
@@ -124,21 +121,21 @@ const TaskForm = ({ task, onSubmit, onCancel }) => {
                 onChange={onChange}
                 required
                 min={format(new Date(), 'yyyy-MM-dd')}
-                className="input-field mt-1"
+                className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
               />
             </div>
 
             <div className="flex space-x-3 pt-4">
               <button
                 type="submit"
-                className="btn-primary flex-1 justify-center"
+                className="flex-1 justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500"
               >
                 {task ? 'Update' : 'Create'}
               </button>
               <button
                 type="button"
                 onClick={onCancel}
-                className="btn-secondary flex-1 justify-center"
+                className="flex-1 justify-center py-2 px-4 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500"
               >
                 Cancel
               </button>
